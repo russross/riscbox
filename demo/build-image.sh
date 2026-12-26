@@ -17,7 +17,7 @@ firmware=$(find "$release" -mindepth 2 -maxdepth 2 -name fw_dynamic.bin)
 test -f "$kernel" && test -f "$firmware" || { echo "release boot payloads are missing" >&2; exit 1; }
 
 # The pinned minirootfs is verified before its files enter the setup initramfs.
-version=3.24.2
+version=3.25.1
 archive="$(pwd)/build/downloads/alpine-minirootfs-$version-riscv64.tar.gz"
 mkdir -p build/downloads
 if [ ! -f "$archive" ]; then
@@ -25,7 +25,7 @@ if [ ! -f "$archive" ]; then
         "https://dl-cdn.alpinelinux.org/alpine/v${version%.*}/releases/riscv64/$(basename "$archive")"
     mv "$archive.part" "$archive"
 fi
-printf '%s  %s\n' 57132e6e4f3a4ba9ffdf24e485513ce507e45471e7fd565aeed91c055cd63f7b "$archive" | sha256sum --check --status || {
+printf '%s  %s\n' a063c755016f21902d3fee36674737e9dffd2008b610eeefe59221512c93cd72 "$archive" | sha256sum --check --status || {
     echo "minirootfs checksum failed: $archive" >&2
     exit 1
 }

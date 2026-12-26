@@ -64,7 +64,7 @@ build/js/.built: js/tsconfig.json $(JS_SOURCES) js/riscbox.js tools/build_adapte
 
 js-check: js
 	node_modules/.bin/tsc -p js/tsconfig.json --noEmit
-	node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ES2022 --moduleResolution node --lib ES2023,DOM tests/adapter_client.ts
+	node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ES2022 --moduleResolution bundler --lib ES2023,DOM tests/adapter_client.ts
 
 $(RUSTBOX_WASM): Cargo.toml Cargo.lock build.rs riscbox-wasm/Cargo.toml $(RUST_SOURCES)
 	cargo build --release -p riscbox-wasm --target wasm32-unknown-unknown

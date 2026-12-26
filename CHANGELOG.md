@@ -4,6 +4,8 @@ Riscbox changelog
 Unreleased
 ----------
 
+*   Update flate2 to 1.1.11 and crc32fast to 1.5.6. Use bundler module resolution for TypeScript 7.1.2.
+
 *   Deploy the demo's hash-named runtime beside its app, with the image
     configuration and split drive under `images/`; Pages keeps only current assets.
 
@@ -13,7 +15,7 @@ Unreleased
 *   Cache WASM in a hash-named path with `force-cache`; continue revalidating
     configuration and WASM without a content-hash path.
 
-*   Update the Linux LTS kernel to 6.18.59 and U-Boot to 2026.10, fetching
+*   Update the Linux LTS kernel to 6.18.71 and U-Boot to 2026.10, fetching
     U-Boot from its new upstream release host. Allow U-Boot to relocate the
     device tree to satisfy its updated memory reservation checks.
 

@@ -44,7 +44,7 @@ Local source builds use their source commit; override with
 Guest image
 -----------
 
-QEMU boots a verified Alpine 3.24.2 riscv64 minirootfs as an initramfs, installs
+QEMU boots a verified Alpine 3.25.1 riscv64 minirootfs as an initramfs, installs
 TinyCC (including its runtime archive), musl headers, make, doas, ncurses
 development files and terminal data. BusyBox supplies `less`; nano is omitted.
 Preparation compiles the five vendored BSD games.

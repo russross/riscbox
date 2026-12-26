@@ -43,7 +43,7 @@ The archive contains no guest root filesystem.
 
 Prepare a raw root filesystem appropriate for your application. EROFS works for
 a read-only base with guest tmpfs overlays; ext4 works for a writable disk. Split
-the image using the release's executable; `uv` supplies Python 3.13 or later:
+the image using the release executable with Python 3 on your PATH:
 
 ```sh
 mkdir -p dist/images

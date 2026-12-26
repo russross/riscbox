@@ -8,21 +8,13 @@ import test from "node:test";
 test("9p namespace, protocol, VirtIO, and CPU probes execute on raw WASM without operating-system imports", async () => {
     const directory = await mkdtemp(join(tmpdir(), "riscbox-ninep-"));
     try {
-        const wasm = join(directory, "namespace.wasm");
         const target = join(directory, "target");
         const built = spawnSync("cargo", [
-            "build", "--locked", "--release", "--lib", "--target", "wasm32-unknown-unknown", "--target-dir", target,
+            "build", "--locked", "--release", "--example", "ninep_wasm",
+            "--target", "wasm32-unknown-unknown", "--target-dir", target,
         ], { cwd: join(import.meta.dirname, ".."), encoding: "utf8", timeout: 60_000 });
         assert.equal(built.status, 0, built.stderr);
-        const library = join(target, "wasm32-unknown-unknown/release");
-        const compiled = spawnSync("rustc", [
-            "--edition=2024", "--target", "wasm32-unknown-unknown",
-            "--crate-type", "cdylib", "-O",
-            "--extern", `riscbox=${join(library, "libriscbox.rlib")}`,
-            "-L", `dependency=${join(library, "deps")}`,
-            join(import.meta.dirname, "fixtures/ninep_wasm.rs"), "-o", wasm,
-        ], { encoding: "utf8" });
-        assert.equal(compiled.status, 0, compiled.stderr);
+        const wasm = join(target, "wasm32-unknown-unknown/release/examples/ninep_wasm.wasm");
         const bytes = await readFile(wasm);
         const module = await WebAssembly.compile(bytes);
         assert.deepEqual(WebAssembly.Module.imports(module), []);

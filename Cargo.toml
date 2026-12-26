@@ -29,3 +29,8 @@ resolver = "3"
 
 [workspace.package]
 version = "0.10.0"
+
+[[example]]
+name = "ninep_wasm"
+path = "tests/fixtures/ninep_wasm.rs"
+crate-type = ["cdylib"]

@@ -1,4 +1,6 @@
 //! Standalone raw-WASM namespace probe, with no WASI or JavaScript imports.
+#![cfg(target_arch = "wasm32")]
+#![allow(unsafe_code, clippy::missing_panics_doc)]
 
 pub use riscbox::{ninep, ninep_protocol};
 
